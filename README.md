@@ -1,13 +1,17 @@
-# kelir-shadow-twin-card-duel
-
 [![make.fun · best-card-game-20261218-0000](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
 [![rank](https://make.fun/badge/best-card-game-20261218-0000/nusacreativenetwork/kelir-shadow-twin-card-duel/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
 [![reward](https://make.fun/badge/best-card-game-20261218-0000/nusacreativenetwork/kelir-shadow-twin-card-duel/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
 
-**KELIR — every card you play casts a shadow twin; move the lamp to aim it.**
-A wayang kulit (Indonesian shadow-puppet) card duel: 96 illustrated cards,
-5 lakon acts, 20 duels, 36 shadow foes, 5 dalang bosses, 48 pusaka relics,
-and a draft after every duel.
+# KELIR — Shadow-Twin Card Duel
+
+**Every card you play strikes twice: once where you aim it, and once by its
+shadow twin in the mirrored lane. Move the lamp to aim the shadow.**
+
+A complete wayang kulit (Indonesian shadow-puppet) deckbuilder:
+**96 illustrated cards · 5 lakon acts · 20 duels · 36 shadow foes ·
+5 dalang bosses · 48 pusaka relics · a draft after every duel ·
+4 elements · telegraphed enemy intents · generative gamelan music ·
+fully offline, zero image/audio files.**
 
 ## The twist
 

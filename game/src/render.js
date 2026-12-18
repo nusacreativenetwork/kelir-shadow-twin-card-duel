@@ -127,21 +127,39 @@ function drawFoes(ctx, run, ui) {
     rr(ctx, x - pw / 2 + 12, 118, (pw - 24) * Math.max(0, foe.hp / foe.maxHp), 13, 6);
     ctx.fillStyle = foe.hp / foe.maxHp > 0.35 ? '#c93a26' : '#ff7a3d'; ctx.fill();
     text(ctx, `${foe.hp} / ${foe.maxHp}`, x, 125, 12, '#fff');
-    const tags = [foe.block ? `BLK ${foe.block}` : '', foe.burn ? `BURN ${foe.burn}` : '', foe.weak ? 'WEAK' : ''].filter(Boolean).join('  ');
-    if (tags) text(ctx, tags, x, 156, 16, '#7c1d16');
-    panel(ctx, x - 72, 164, 144, 54, '#fff8ea', '#b5341f');
-    text(ctx, intentLabel(foe.intent), x, 180, 19, '#7c1d16');
+    const tags = [foe.block ? `BLK ${foe.block}` : '', foe.burn ? `BURN ${foe.burn}` : '', foe.weak ? 'WEAK' : ''].filter(Boolean);
+    tags.forEach((tag, i) => {
+      const tw = 76, tx = x - (tags.length * tw + (tags.length - 1) * 8) / 2 + i * (tw + 8);
+      panel(ctx, tx, 146, tw, 24, '#7c1d16', '#ffb63d');
+      text(ctx, tag, tx + tw / 2, 159, 14, '#ffe9b8');
+    });
+    panel(ctx, x - 84, 176, 168, 62, '#fff8ea', '#b5341f');
+    text(ctx, intentLabel(foe.intent), x, 196, 23, '#7c1d16');
     if (ui.selected !== null && ui.selected !== undefined) {
       const twin = mirrorLane(foe.lane);
-      text(ctx, `shadow -> ${['kiri', 'tengah', 'kanan'][twin]} ${Math.round(shadowStrength(d.lamp, foe.lane, run) * 100)}%`, x, 203, 14, '#7a2d8e');
+      text(ctx, `twin → ${['LEFT', 'CENTRE', 'RIGHT'][twin]} ${Math.round(shadowStrength(d.lamp, foe.lane, run) * 100)}%`, x, 222, 16, '#7a2d8e');
     }
+  }
+  // mirror guide: the selected card strikes here AND in the mirrored lane
+  if (ui.selected !== null && ui.selected !== undefined) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(122,45,142,.85)'; ctx.lineWidth = 4; ctx.setLineDash([12, 9]);
+    ctx.beginPath(); ctx.moveTo(LANE_X[0], 392); ctx.quadraticCurveTo(640, 336, LANE_X[2], 392); ctx.stroke();
+    ctx.setLineDash([]);
+    for (const [ax, dir] of [[LANE_X[0], -1], [LANE_X[2], 1]]) {
+      ctx.fillStyle = '#7a2d8e';
+      ctx.beginPath(); ctx.moveTo(ax + dir * 16, 392); ctx.lineTo(ax - dir * 8, 380); ctx.lineTo(ax - dir * 8, 404); ctx.closePath(); ctx.fill();
+    }
+    panel(ctx, 520, 340, 240, 34, 'rgba(61,29,78,.94)', '#ffb63d');
+    text(ctx, 'MIRRORED LANES', 640, 358, 18, '#ffe9b8');
+    ctx.restore();
   }
   // the shadow twin mid-strike
   if (ui.twin && ui.twin.t < 1) {
     const x = LANE_X[ui.twin.lane];
-    drawWayang(ctx, x, GROUND_Y, 262, ui.twin.art, 'rgba(43,13,51,.72)', '#e2483d', ui.twin.lane === 0 ? 1 : -1, 0.85);
-    panel(ctx, 430, 226, 420, 48, 'rgba(124,29,22,.92)', '#ffb63d');
-    text(ctx, `BAYANGAN GANDA x${ui.twin.strength.toFixed(2).replace(/0$/, '')}`, 640, 251, 30, '#ffe9b8');
+    drawWayang(ctx, x + 58, GROUND_Y, 230, ui.twin.art, 'rgba(43,13,51,.55)', '#e2483d', ui.twin.lane === 0 ? 1 : -1, 0.85);
+    panel(ctx, 452, 252, 376, 44, 'rgba(124,29,22,.94)', '#ffb63d');
+    text(ctx, `SHADOW TWIN ×${ui.twin.strength.toFixed(2).replace(/0$/, '')}`, 640, 275, 27, '#ffe9b8');
   }
 }
 
@@ -200,6 +218,8 @@ function drawFloaters(ctx, ui) {
   for (const f of ui.floaters) {
     const y = f.y - f.t * 74;
     ctx.globalAlpha = Math.max(0, 1 - f.t);
+    ctx.font = `700 ${f.size || 30}px Georgia, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,248,234,.9)'; ctx.strokeText(f.text, f.x, y);
     text(ctx, f.text, f.x, y, f.size || 30, f.color);
     ctx.globalAlpha = 1;
   }
@@ -220,12 +240,13 @@ export function drawDuel(ctx, run, ui) {
 export function drawTitle(ctx, run, ui) {
   drawStage(ctx, run, ui);
   // giant hero + shadow twin framing the title
-  drawWayang(ctx, 330, GROUND_Y, 356, 8, 'rgba(70,40,18,.35)', 'rgba(70,40,18,.2)', 1);
-  drawWayang(ctx, 268, GROUND_Y, 372, 8, '#241407', '#d9a441', 1);
-  drawWayang(ctx, 1012, GROUND_Y, 356, 30, 'rgba(43,13,51,.55)', '#e2483d', -1);
-  drawWayang(ctx, 950, GROUND_Y, 372, 30, '#2b0d33', '#e2483d', -1);
-  text(ctx, 'K E L I R', 640, 150, 96, '#7c1d16');
-  text(ctx, 'Shadow-Twin Card Duel', 640, 214, 34, '#5a3410');
+  drawWayang(ctx, 252, GROUND_Y, 330, 8, 'rgba(70,40,18,.35)', 'rgba(70,40,18,.2)', 1);
+  drawWayang(ctx, 198, GROUND_Y, 346, 8, '#241407', '#d9a441', 1);
+  drawWayang(ctx, 1082, GROUND_Y, 330, 30, 'rgba(43,13,51,.55)', '#e2483d', -1);
+  drawWayang(ctx, 1028, GROUND_Y, 346, 30, '#2b0d33', '#e2483d', -1);
+  text(ctx, 'KELIR', 640, 138, 104, '#7c1d16');
+  panel(ctx, 442, 182, 396, 46, 'rgba(23,13,36,.88)', '#d9a441');
+  text(ctx, 'SHADOW-TWIN CARD DUEL', 640, 206, 26, '#ffe9b8');
   panel(ctx, 372, 248, 536, 128, 'rgba(255,248,234,.92)', '#b5341f');
   text(ctx, 'Every card you play casts a shadow twin', 640, 278, 23, '#3a2410');
   text(ctx, 'into the mirrored lane. Move the lamp to aim it:', 640, 306, 21, '#3a2410', 'center', 400);

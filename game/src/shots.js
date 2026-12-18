@@ -41,8 +41,8 @@ export function stageShot(name) {
   ui.selected = 0;
   ui.twin = { lane: 2, art: 15, strength: shadowStrength(0, 0, run), t: 0.2 };
   ui.floaters = [
-    { text: '-15', x: LANE_X[1], y: 300, color: '#b5341f', size: 38, t: 0.25 },
-    { text: 'bayangan -13', x: LANE_X[2], y: 340, color: '#7a2d8e', size: 28, t: 0.25 },
+    { text: '-15', x: LANE_X[1] + 120, y: 330, color: '#b5341f', size: 40, t: 0.1 },
+    { text: 'shadow -13', x: LANE_X[2] + 60, y: 300, color: '#7a2d8e', size: 28, t: 0.1 },
   ];
   return { run, ui };
 }
